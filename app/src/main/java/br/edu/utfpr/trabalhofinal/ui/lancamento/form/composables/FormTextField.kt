@@ -37,7 +37,6 @@ fun FormTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     trailingIcon: @Composable (() -> Unit)? = null,
-    leadingIcon: @Composable (() -> Unit)? = null
 ) {
     val hasError = errorMessageCode > 0
     Column(modifier = modifier) {
@@ -56,8 +55,7 @@ fun FormTextField(
                 keyboardType = keyboardType
             ),
             visualTransformation = visualTransformation,
-            trailingIcon = trailingIcon,
-            leadingIcon = leadingIcon
+            trailingIcon = trailingIcon
         )
         if (hasError) {
             Text(
