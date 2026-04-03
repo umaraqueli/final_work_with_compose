@@ -30,8 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -43,6 +41,7 @@ import br.edu.utfpr.trabalhofinal.data.TipoLancamentoEnum
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.ConfirmationDialog
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormCheckbox
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormDatePicker
+import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormFieldRow
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormRadioButton
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormTextField
 import br.edu.utfpr.trabalhofinal.ui.shared.composables.Carregando
@@ -220,69 +219,95 @@ private fun FormContent(
             .imePadding()
             .verticalScroll(rememberScrollState())
     ) {
-        val formTextFieldModifier = Modifier
+        val formRowModifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
-        FormTextField(
-            modifier = formTextFieldModifier,
-            label = stringResource(R.string.descricao),
-            value = descricao.valor,
-            errorMessageCode = descricao.codigoMensagemErro,
-            onValueChanged = onDescricaoAlterada,
-            keyboardCapitalization = KeyboardCapitalization.Words,
-            enabled = !processando,
-            leadingIcon = {Icon(imageVector = Icons.AutoMirrored.Filled.Notes, contentDescription = null)}
-        )
-        FormTextField(
-            modifier = formTextFieldModifier,
-            label = stringResource(R.string.valor),
-            value = valor.valor,
-            errorMessageCode = valor.codigoMensagemErro,
-            onValueChanged = onValorAlterado,
-            keyboardType = KeyboardType.Number,
-            enabled = !processando,
-            leadingIcon = { Icon(imageVector = Icons.Filled.AttachMoney, contentDescription = null) }
-
-        )
-        FormDatePicker(
-            modifier = formTextFieldModifier,
-            label = stringResource(R.string.data),
-            value = LocalDate.parse(data.valor),
-            errorMessageCode = data.codigoMensagemErro,
-            onValueChanged = { novaData -> onDataAlterada(novaData.toString()) },
-            enabled = !processando
-        )
+        val fieldModifier = Modifier.fillMaxWidth()
         val checkOptionsModifier = Modifier.padding(vertical = 8.dp)
-        FormCheckbox(
-            modifier = checkOptionsModifier,
-            label = stringResource(R.string.paga),
-            checked = paga.valor.toBoolean(),
-            onCheckChanged = { newValue ->
-                onStatusPagamentoAlterado(newValue.toString())
-            },
-            enabled = !processando
-        )
-        Row {
-            FormRadioButton(
-                modifier = checkOptionsModifier,
-                value = TipoLancamentoEnum.DESPESA,
-                groupValue = TipoLancamentoEnum.valueOf(tipo.valor),
-                onValueChanged = { newValue ->
-                    onTipoAlterado(newValue.toString())
-                },
-                label = stringResource(R.string.despesa),
+
+        FormFieldRow(
+            modifier = formRowModifier,
+            label = stringResource(R.string.descricao),
+            imageVector = Icons.AutoMirrored.Filled.Notes
+        ) {
+            FormTextField(
+                modifier = fieldModifier,
+                label = stringResource(R.string.descricao),
+                value = descricao.valor,
+                errorMessageCode = descricao.codigoMensagemErro,
+                onValueChanged = onDescricaoAlterada,
+                keyboardCapitalization = KeyboardCapitalization.Words,
                 enabled = !processando
             )
-            FormRadioButton(
-                modifier = checkOptionsModifier,
-                value = TipoLancamentoEnum.RECEITA,
-                groupValue = TipoLancamentoEnum.valueOf(tipo.valor),
-                onValueChanged = { newValue ->
-                    onTipoAlterado(newValue.toString())
-                },
-                label = stringResource(R.string.receita),
+        }
+        FormFieldRow(
+            modifier = formRowModifier,
+            label = stringResource(R.string.valor),
+            imageVector = Icons.Filled.AttachMoney
+        ) {
+            FormTextField(
+                modifier = fieldModifier,
+                label = stringResource(R.string.valor),
+                value = valor.valor,
+                errorMessageCode = valor.codigoMensagemErro,
+                onValueChanged = onValorAlterado,
+                keyboardType = KeyboardType.Number,
                 enabled = !processando
             )
+        }
+        FormFieldRow(
+            modifier = formRowModifier,
+            label = stringResource(R.string.data)
+        ) {
+            FormDatePicker(
+                modifier = fieldModifier,
+                label = stringResource(R.string.data),
+                value = LocalDate.parse(data.valor),
+                errorMessageCode = data.codigoMensagemErro,
+                onValueChanged = { novaData -> onDataAlterada(novaData.toString()) },
+                enabled = !processando
+            )
+        }
+        FormFieldRow(
+            modifier = formRowModifier,
+            label = stringResource(R.string.paga)
+        ) {
+            FormCheckbox(
+                modifier = checkOptionsModifier,
+                label = stringResource(R.string.paga),
+                checked = paga.valor.toBoolean(),
+                onCheckChanged = { newValue ->
+                    onStatusPagamentoAlterado(newValue.toString())
+                },
+                enabled = !processando
+            )
+        }
+        FormFieldRow(
+            modifier = formRowModifier,
+            label = stringResource(R.string.tipo)
+        ) {
+            Row {
+                FormRadioButton(
+                    modifier = checkOptionsModifier,
+                    value = TipoLancamentoEnum.DESPESA,
+                    groupValue = TipoLancamentoEnum.valueOf(tipo.valor),
+                    onValueChanged = { newValue ->
+                        onTipoAlterado(newValue.toString())
+                    },
+                    label = stringResource(R.string.despesa),
+                    enabled = !processando
+                )
+                FormRadioButton(
+                    modifier = checkOptionsModifier,
+                    value = TipoLancamentoEnum.RECEITA,
+                    groupValue = TipoLancamentoEnum.valueOf(tipo.valor),
+                    onValueChanged = { newValue ->
+                        onTipoAlterado(newValue.toString())
+                    },
+                    label = stringResource(R.string.receita),
+                    enabled = !processando
+                )
+            }
         }
     }
 }

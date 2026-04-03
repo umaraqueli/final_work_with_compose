@@ -1,11 +1,12 @@
 package br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Brightness1
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,18 +27,21 @@ fun FormFieldRow(
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Start
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = imageVector ?: Icons.Default.Brightness1,
-            contentDescription = label,
-            tint = if (imageVector == null) {
-                MaterialTheme.colorScheme.background
-            } else {
-                MaterialTheme.colorScheme.outline
+        Box(
+            modifier = Modifier.width(24.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            imageVector?.let {
+                Icon(
+                    imageVector = it,
+                    contentDescription = label,
+                    tint = MaterialTheme.colorScheme.outline
+                )
             }
-        )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
         content()
     }
 }
