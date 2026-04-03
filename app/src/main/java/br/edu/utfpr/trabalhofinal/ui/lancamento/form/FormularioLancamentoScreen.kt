@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.edu.utfpr.trabalhofinal.R
 import br.edu.utfpr.trabalhofinal.data.TipoLancamentoEnum
+import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.ConfirmationDialog
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormCheckbox
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormDatePicker
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormRadioButton
@@ -89,7 +90,7 @@ fun FormularioLancamentoScreen(
                     processando = viewModel.state.salvando || viewModel.state.excluindo,
                     onVoltarPressed = onVoltarPressed,
                     onSalvarPressed = viewModel::salvarLancamento,
-                    onExcluirPressed = viewModel::removerLancamento
+                    onExcluirPressed = viewModel::mostrarDialogConfirmacao
                 )
             }
         ) { paddingValues ->
@@ -108,6 +109,18 @@ fun FormularioLancamentoScreen(
                 onTipoAlterado = viewModel::onTipoAlterado
             )
         }
+        if (viewModel.state.mostrarDialogConfirmacao) {
+            ConfirmationDialog(
+                title = stringResource(R.string.atencao),
+                text = stringResource(R.string.mensagem_confirmacao_remover_lancamento),
+                onDismiss = viewModel::ocultarDialogConfirmacao,
+                onConfirm = {
+                    viewModel.ocultarDialogConfirmacao()
+                    viewModel.removerLancamento()
+                }
+            )
+        }
+
     }
 }
 
