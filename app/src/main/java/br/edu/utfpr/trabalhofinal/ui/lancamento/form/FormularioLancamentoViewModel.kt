@@ -70,11 +70,28 @@ class FormularioLancamentoViewModel(
         }
     }
 
+    private fun validarValor(valor: String): Int {
+        return when {
+            valor.isBlank() -> R.string.valor_obrigatorio
+            converterValor(valor) == null -> R.string.valor_invalido
+            else -> 0
+        }
+    }
+
+    private fun converterValor(valor: String): BigDecimal? {
+        return valor
+            .trim()
+            .replace(",", ".")
+            .toBigDecimalOrNull()
+    }
+
     fun onValorAlterado(novoValor: String) {
         if (state.valor.valor != novoValor) {
             state = state.copy(
                 valor = state.valor.copy(
-                    valor = novoValor
+                    valor = novoValor,
+                    codigoMensagemErro = validarValor(novoValor)
+
                 )
             )
         }
@@ -112,13 +129,22 @@ class FormularioLancamentoViewModel(
 
     fun salvarLancamento() {
         if (formularioValido()) {
+            val valorConvertido = converterValor(state.valor.valor)
+            if (valorConvertido == null) {
+                state = state.copy(
+                    valor = state.valor.copy(
+                        codigoMensagemErro = R.string.valor_invalido
+                    )
+                )
+                return
+            }
             state = state.copy(
                 salvando = true
             )
             val lancamento = state.lancamento.copy(
                 descricao = state.descricao.valor,
                 data = LocalDate.parse(state.data.valor),
-                valor = BigDecimal(state.valor.valor),
+                valor = valorConvertido,
                 paga = state.paga.valor.toBoolean(),
                 tipo = TipoLancamentoEnum.valueOf(state.tipo.valor)
             )
@@ -134,6 +160,9 @@ class FormularioLancamentoViewModel(
         state = state.copy(
             descricao = state.descricao.copy(
                 codigoMensagemErro = validarDescricao(state.descricao.valor)
+            ),
+            valor = state.valor.copy(
+                 codigoMensagemErro = validarValor(state.valor.valor)
             )
         )
         return state.formularioValido
