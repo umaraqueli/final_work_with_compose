@@ -181,9 +181,14 @@ private fun List(
                 Icons.Filled.ThumbDownOffAlt
             }
 
+            val valorFormatado = if (lancamento.tipo == TipoLancamentoEnum.DESPESA) {
+                lancamento.valor.negate()
+            } else {
+                lancamento.valor
+            }.formatar()
+
             ListItem(
                 modifier = Modifier.clickable { onLancamentoPressed(lancamento) },
-                headlineContent = { Text(lancamento.descricao) },
                 leadingContent = {
                     Icon(
                         imageVector = iconePagamento,
@@ -191,17 +196,21 @@ private fun List(
                         tint = corTipo
                     )
                 },
-                trailingContent = { Text(
-                    lancamento.valor.formatar(),
-                    color = corTipo
-                ) },
+                headlineContent = {
+                    Text(lancamento.descricao)
+                },
                 supportingContent = {
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Text(lancamento.data.formatar())
                         Spacer(modifier = Modifier.weight(1f))
+                        Text(
+                            text = valorFormatado,
+                            color = corTipo
+                        )
                     }
                 }
             )
+
         }
     }
 }
