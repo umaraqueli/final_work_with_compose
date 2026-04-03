@@ -11,6 +11,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Notes
+import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.CircularProgressIndicator
@@ -28,6 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -37,11 +41,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import br.edu.utfpr.trabalhofinal.R
 import br.edu.utfpr.trabalhofinal.data.TipoLancamentoEnum
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormCheckbox
+import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormDatePicker
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormRadioButton
 import br.edu.utfpr.trabalhofinal.ui.lancamento.form.composables.FormTextField
 import br.edu.utfpr.trabalhofinal.ui.shared.composables.Carregando
 import br.edu.utfpr.trabalhofinal.ui.shared.composables.ErroAoCarregar
 import br.edu.utfpr.trabalhofinal.ui.theme.TrabalhoFinalTheme
+import java.time.LocalDate
 
 @Composable
 fun FormularioLancamentoScreen(
@@ -211,7 +217,8 @@ private fun FormContent(
             errorMessageCode = descricao.codigoMensagemErro,
             onValueChanged = onDescricaoAlterada,
             keyboardCapitalization = KeyboardCapitalization.Words,
-            enabled = !processando
+            enabled = !processando,
+            leadingIcon = {Icon(imageVector = Icons.AutoMirrored.Filled.Notes, contentDescription = null)}
         )
         FormTextField(
             modifier = formTextFieldModifier,
@@ -220,15 +227,16 @@ private fun FormContent(
             errorMessageCode = valor.codigoMensagemErro,
             onValueChanged = onValorAlterado,
             keyboardType = KeyboardType.Number,
-            enabled = !processando
+            enabled = !processando,
+            leadingIcon = { Icon(imageVector = Icons.Filled.AttachMoney, contentDescription = null) }
+
         )
-        FormTextField(
+        FormDatePicker(
             modifier = formTextFieldModifier,
             label = stringResource(R.string.data),
-            value = data.valor,
+            value = LocalDate.parse(data.valor),
             errorMessageCode = data.codigoMensagemErro,
-            onValueChanged = onDataAlterada,
-            keyboardType = KeyboardType.Number,
+            onValueChanged = { novaData -> onDataAlterada(novaData.toString()) },
             enabled = !processando
         )
         val checkOptionsModifier = Modifier.padding(vertical = 8.dp)

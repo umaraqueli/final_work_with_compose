@@ -254,13 +254,15 @@ private fun BottomBar(
             modifier = Modifier.padding(top = 20.dp),
             titulo = stringResource(R.string.saldo),
             valor = saldo,
-            textColor = corSaldo
+            tituloColor = MaterialTheme.colorScheme.secondary,
+            valorColor = corSaldo
         )
         Totalizador(
             modifier = Modifier.padding(bottom = 20.dp),
             titulo = stringResource(R.string.previsao),
             valor = previsao,
-            textColor = corPrevisao
+            tituloColor = MaterialTheme.colorScheme.secondary,
+            valorColor = corPrevisao
         )
     }
 }
@@ -270,7 +272,8 @@ fun Totalizador(
     modifier: Modifier = Modifier,
     titulo: String,
     valor: BigDecimal,
-    textColor: Color
+    tituloColor: Color,
+    valorColor: Color
 ) {
     Row(
         modifier = modifier
@@ -282,14 +285,14 @@ fun Totalizador(
             modifier = Modifier.weight(1f),
             textAlign = TextAlign.End,
             text = titulo,
-            color = textColor
+            color = tituloColor
         )
         Spacer(Modifier.size(10.dp))
         Text(
             modifier = Modifier.width(100.dp),
             textAlign = TextAlign.End,
             text = valor.formatar(),
-            color = textColor
+            color = valorColor
         )
         Spacer(Modifier.size(20.dp))
     }
