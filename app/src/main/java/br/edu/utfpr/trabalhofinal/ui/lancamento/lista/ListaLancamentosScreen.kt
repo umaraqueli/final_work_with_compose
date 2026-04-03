@@ -231,6 +231,21 @@ private fun BottomBar(
     modifier: Modifier = Modifier,
     lancamentos: List<Lancamento>
 ) {
+    val saldo = lancamentos.calcularSaldo()
+    val previsao = lancamentos.calcularProjecao()
+
+    val corSaldo = if (saldo < BigDecimal.ZERO) {
+        Color(0xFFCF5355)
+    } else {
+        Color(0xFF00984E)
+    }
+
+    val corPrevisao = if (previsao < BigDecimal.ZERO) {
+        Color(0xFFCF5355)
+    } else {
+        Color(0xFF00984E)
+    }
+
     Column(
         modifier = modifier
             .background(color = MaterialTheme.colorScheme.secondaryContainer),
@@ -238,14 +253,14 @@ private fun BottomBar(
         Totalizador(
             modifier = Modifier.padding(top = 20.dp),
             titulo = stringResource(R.string.saldo),
-            valor = lancamentos.calcularSaldo(),
-            textColor = MaterialTheme.colorScheme.secondary
+            valor = saldo,
+            textColor = corSaldo
         )
         Totalizador(
             modifier = Modifier.padding(bottom = 20.dp),
             titulo = stringResource(R.string.previsao),
-            valor = lancamentos.calcularProjecao(),
-            textColor = MaterialTheme.colorScheme.secondary
+            valor = previsao,
+            textColor = corPrevisao
         )
     }
 }
